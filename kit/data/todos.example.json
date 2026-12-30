@@ -1,0 +1,6 @@
+[
+  { "title": "（見本）お部屋の説明を書く", "status": "doing", "note": "これは見本です。status は todo / doing / done のどれかを書きます。" },
+  { "title": "（見本）本棚の本をならべ直す", "status": "todo", "note": "背の高さの順にしたい。" },
+  { "title": "（見本）観葉植物に水をやる", "status": "todo" },
+  { "title": "（見本）レコードを1枚えらぶ", "status": "done", "note": "朝に聞く曲にした。" }
+]

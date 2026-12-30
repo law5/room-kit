@@ -1,0 +1,19 @@
+{
+  "name": "room-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "description": "設定ファイルとお部屋シートから、光の動く3Dのお部屋をつくる",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "render": "node tools/render.mjs",
+    "test": "node tools/uitest.mjs",
+    "data": "node tools/check-data.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "gl": "10.0.0-rc.3"
+  }
+}

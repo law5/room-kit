@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>3Dのお部屋</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#e9e2d9;overscroll-behavior:none}
+body{font:600 16px/1 "Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;color:#3a332e;-webkit-user-select:none;user-select:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity 1.1s ease}
+.ready #view{opacity:1}
+#wait{position:fixed;inset:0;display:grid;place-items:center;transition:opacity .5s;pointer-events:none}
+.ready #wait{opacity:0}
+nav{position:fixed;left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:26px;background:rgba(255,253,249,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 22px rgba(70,50,35,.12);opacity:0;transition:opacity 1s .4s,background 2s}
+.ready nav{opacity:1}
+#time{top:max(16px,env(safe-area-inset-top))}
+#tools{bottom:max(20px,env(safe-area-inset-bottom))}
+#hint{position:fixed;left:50%;bottom:max(92px,calc(env(safe-area-inset-bottom) + 72px));transform:translateX(-50%);margin:0;padding:10px 16px;border-radius:18px;background:rgba(255,253,249,.72);font-size:14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity 1s .8s}
+.ready #hint{opacity:1}.ready #hint.gone{opacity:0;transition:opacity .6s}
+.night #hint{background:rgba(58,58,72,.62);color:#f3ead9}
+button{font:inherit;color:inherit;border:0;background:none;min-height:44px;min-width:54px;padding:0 14px;border-radius:22px;cursor:pointer;white-space:nowrap;transition:background .35s,color .35s;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #6f8d6b;outline-offset:2px}
+button[aria-pressed=true]{background:#5f7a63;color:#fffdf8}
+.night nav{background:rgba(58,58,72,.62);color:#f3ead9}
+.night button[aria-pressed=true]{background:#f0d9a8;color:#2b2620}
+#panel{position:fixed;inset:0;margin:auto;border:0;padding:0;width:min(440px,calc(100vw - 24px));height:fit-content;max-height:min(80vh,660px);border-radius:24px;background:#fffdf9;color:inherit;box-shadow:0 14px 54px rgba(50,35,25,.32);font-weight:500;line-height:1.7;overflow:hidden;-webkit-user-select:text;user-select:text}
+#panel[open]{display:flex;flex-direction:column}
+#panel::backdrop{background:rgba(40,32,26,.3)}
+#panel header{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 6px 22px;flex:none}
+#panel h2{margin:0;font-size:18px;line-height:1.4}
+#pclose{min-width:44px;padding:0;font-size:22px;line-height:1}
+#pbody{overflow-y:auto;padding:0 22px 22px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#pbody h3{margin:16px 0 6px;font-size:13px;color:#8a7d70;letter-spacing:.06em}
+#pbody h3 small{margin-left:8px;font-size:12px;font-weight:500}
+#pbody .it{padding:10px 14px;margin:0 0 8px;border-radius:14px;background:#f5efe6}
+#pbody summary{cursor:pointer;margin-left:16px}
+#pbody time{display:block;font-size:12px;color:#8a7d70;line-height:1.4}
+#pbody b{font-weight:600}
+#pbody .tx{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#pbody .done b{font-weight:500;text-decoration:line-through;color:#8a7d70}
+#pbody .doing{box-shadow:inset 4px 0 #5f7a63}
+#pbody .msg,#pbody .dim{color:#8a7d70;font-size:14px}
+#pbody .msg{margin:14px 0 0}
+.night #panel{background:#34343f;color:#f3ead9}.night #pbody .it{background:#41414f}
+.night #pbody h3,.night #pbody time,.night #pbody .msg,.night #pbody .dim,.night #pbody .done b{color:#b9b0a2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="3Dのお部屋。ドラッグで回転、ピンチやホイールでズーム"></canvas>
+<div id="wait">お部屋を準備しています</div>
+<nav id="time" aria-label="時間帯"><button data-t="asa">朝</button><button data-t="hiru">昼</button><button data-t="yuu">夕方</button><button data-t="yoru">夜</button></nav>
+<dialog id="panel" aria-labelledby="ptitle"><header><h2 id="ptitle"></h2><button id="pclose" aria-label="閉じる">×</button></header><div id="pbody"></div></dialog>
+<p id="hint">灯り・レコード・ノートは、タップで動きます</p>
+<nav id="tools" aria-label="天気と視点"><button id="rain" aria-pressed="false">雨</button><button id="home">全体を見る</button><button id="spin" aria-pressed="false">ゆっくり回す</button></nav>
+<script type="module">
+import('./src/main.js').catch(e => { console.error(e); document.getElementById('wait').textContent = 'お部屋を表示できませんでした。ページを開き直してみてください。'; });
+</script>
+</body>
+</html>

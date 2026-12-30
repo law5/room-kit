@@ -1,0 +1,14 @@
+node_modules
+out/
+.DS_Store
+# 見本の動画、個人の写真、おともの3Dモデルは GitHub に置かない（履歴に残ると、あとから消しにくいため）
+*.glb
+*.mov
+*.mp4
+kit/reference/*
+!kit/reference/README.md
+kit/assets/*
+!kit/assets/README.md
+# kit でつくる部屋の中身（日記・やること・お客さん）。上げるのは見本（*.example.json）だけ
+kit/data/*.json
+!kit/data/*.example.json
