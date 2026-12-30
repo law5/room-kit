@@ -49,7 +49,7 @@ http://localhost:8080/ で見本①、http://localhost:8080/?room=cream で見�
 ## 使っているもの
 
 - [Three.js](https://threejs.org/) r188（MIT License。[`kit/vendor/three/`](kit/vendor/three/LICENSE) に同梱）
-- 記事の作例の部屋は、日向_AIさん（X：`@himukai_an`）の [あの子の部屋](https://himukaineko.github.io/my-room/) で家具の色と配置を決めてつくりました
+- 記事の作例の部屋は、日向_AIさん（X：`@himukai_an`）の [あの子の部屋](https://anoko-room.com/) で家具の色と配置を決めてつくりました
 - 家具の形、木目、布は、画像を使わずプログラムで描いています
 
 ## ライセンス
