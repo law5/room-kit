@@ -38,7 +38,7 @@ http://localhost:8080/ で見本①、http://localhost:8080/?room=cream で見�
 
 部屋の見本を決める所から、おともを入れて、できたお部屋を見せるまでの進め方と、AIへのお願い文は、Xの記事にまとめます。
 
-- 記事はこちら（X）：https://x.com/section_96_/status/2138121233032245620
+- 記事はこちら（X）：https://x.com/section_96_/status/2138125859882168530
 
 ## 入っていないもの
 
